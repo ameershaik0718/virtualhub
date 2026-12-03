@@ -2326,6 +2326,7 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="features.css" />
 </head>
 
 <body>
@@ -2354,12 +2355,31 @@
           <li><a href="#services">Services</a></li>
           <li><a href="#projects">Projects</a></li>
           <li><a href="#why">Why Us</a></li>
+          <li><a href="#faq">FAQ</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
 
-      <a href="#contact" class="btn btn-primary">Get Started</a>
+      <div class="nav-right">
+        <a href="#contact" class="btn btn-primary">Get Started</a>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+      </div>
     </div>
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation">
+      <a href="#services">Services</a>
+      <a href="#projects">Projects</a>
+      <a href="#videos">Videos</a>
+      <a href="#why">Why Us</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </header>
 
   <main id="top">
@@ -2626,6 +2646,7 @@
           <h2>Project <span class="hl">Gallery</span></h2>
           <p>A look at some of the projects built with our students.</p>
         </div>
+        <div class="gallery-toolbar" id="gallery-toolbar"></div>
         <div class="gallery-grid" id="gallery-grid"></div>
       </div>
     </section>
@@ -2699,6 +2720,34 @@
     </section>
 
     <!-- =====================================================
+       STUDENT REVIEWS (injected by features.js)
+       ===================================================== -->
+    <section id="reviews">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Student Stories</span>
+          <h2>Trusted by <span class="hl">Students</span></h2>
+          <p>Real feedback from teams who built and presented their projects with us.</p>
+        </div>
+        <div class="reviews-grid" id="reviews-grid"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+       FAQ (injected by features.js)
+       ===================================================== -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">FAQ</span>
+          <h2>Common <span class="cyan">Questions</span></h2>
+          <p>Everything students ask before starting a project.</p>
+        </div>
+        <div class="faq-list" id="faq-list"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================
        CONTACT
        ===================================================== -->
     <section id="contact">
@@ -2713,6 +2762,7 @@
               <strong>Karim</strong>
               <a href="tel:+919032606211">9032606211</a>
             </div>
+            <button type="button" class="copy-pill" id="copy-phone-btn" aria-label="Copy phone number">Copy</button>
           </div>
           <a class="btn btn-whatsapp" href="https://wa.me/919032606211" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
@@ -2767,6 +2817,12 @@
       <p>LEARN · BUILD · INNOVATE</p>
     </div>
   </footer>
+
+  <!-- Back to top button & toast -->
+  <button type="button" class="to-top" id="to-top" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
+  </button>
+  <div class="vh-toast" id="vh-toast" role="status" aria-live="polite"></div>
 
   <!-- Floating WhatsApp button -->
   <a class="wa-float" href="https://wa.me/919032606211" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
@@ -3270,7 +3326,10 @@
           links.forEach((l) => l.classList.toggle("active", l.getAttribute("href") === "#" + entry.target.id));
         });
       }, { rootMargin: "-45% 0px -50% 0px" });
-      ["services", "projects", "why", "contact"].forEach((id) => navObserver.observe(document.getElementById(id)));
+      ["services", "projects", "why", "reviews", "faq", "contact"].forEach((id) => {
+        const sec = document.getElementById(id);
+        if (sec) navObserver.observe(sec);
+      });
     })();
 
     /* =========================================================
@@ -3357,6 +3416,7 @@
       loop();
     })();
   </script>
+  <script src="features.js"></script>
 </body>
 
 </html>
