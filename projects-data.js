@@ -23,25 +23,26 @@ window.PROJECTS = [
   {
     slug: "obstacle-avoiding-robot",
     title: "Obstacle-Avoiding Robot",
-    desc: "Ultrasonic sensors guide this Arduino bot around anything in its path.",
+    desc: "Arduino ultrasonic bot built hands-on in our Degree College Internships so students gain real working knowledge.",
     tag: "Robotics",
     icon: "robot",
     src: "Assets/Obstacle Avoidance1.jpeg",
+    srcPos: "50% 58%",
     photos: [
-      "Assets/Obstacle Avoidance1.jpeg",
-      "Assets/Obstacle Avoidance2.jpeg"
+      { src: "Assets/Obstacle Avoidance1.jpeg", pos: "50% 58%", caption: "Assembled Arduino bot with servo-mounted ultrasonic sensor" },
+      { src: "Assets/Obstacle Avoidance2.jpeg", pos: "50% 64%", caption: "Degree college internship workshop — students testing robots live" }
     ],
-    level: "Mini / Major Project",
+    level: "Degree College Internship · Mini / Major Project",
     duration: "1–2 Weeks",
-    overview: "An autonomous wheeled robot powered by an Arduino microcontroller and a servo-mounted HC-SR04 ultrasonic sensor. It continuously scans the path ahead, measures object distance in real time, and steers left or right around obstacles without manual control.",
+    overview: "An autonomous wheeled robot powered by Arduino and an HC-SR04 ultrasonic sensor. Offered both as a project build and a hands-on Degree College Internship program, students assemble the hardware, wire motor drivers and sensors, write the embedded C++ logic, and test live obstacle avoidance on the floor to gain practical working knowledge.",
     tech: ["Arduino Uno", "HC-SR04 Ultrasonic", "L298N Motor Driver", "SG90 Servo", "DC Geared Motors", "Embedded C++"],
     features: [
-      "Real-time distance scanning with left/right servo sweep",
-      "Smooth motor speed and direction control via L298N H-Bridge",
-      "Modular chassis ready for Bluetooth or line-following upgrades",
-      "Clean, well-commented Arduino sketch easy to explain in viva"
+      "Hands-on Degree College Internship training with live floor testing",
+      "Real-time distance scanning with ultrasonic sensor & servo sweep",
+      "Smooth motor speed and autonomous turn control via L298N driver",
+      "Step-by-step wiring and code explanation for practical working knowledge"
     ],
-    deliverables: ["Working Robot Kit / Hardware", "Circuit & Block Diagrams", "Full Source Code", "Project Report, PPT & Viva Prep"]
+    deliverables: ["Working Robot Kit / Hardware", "Degree College Internship Training", "Circuit Diagrams & Source Code", "Project Report, PPT & Viva Prep"]
   },
   {
     slug: "smart-home-automation",

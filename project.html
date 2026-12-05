@@ -343,7 +343,8 @@
 
     .detail-media {
       overflow: hidden;
-      min-height: 300px;
+      min-height: 320px;
+      aspect-ratio: 4 / 3;
       display: grid;
       place-items: center;
       background: radial-gradient(circle at 30% 30%, rgba(30, 167, 255, .28), transparent 60%), linear-gradient(135deg, #082253, #04112d);
@@ -352,24 +353,24 @@
     .detail-media img {
       width: 100%;
       height: 100%;
-      max-height: 420px;
       object-fit: cover;
     }
 
     .project-photos-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.1rem;
     }
 
     .project-photo-item {
       position: relative;
-      aspect-ratio: 16 / 10;
+      aspect-ratio: 4 / 3;
       border-radius: var(--radius-sm);
       overflow: hidden;
       border: 1px solid var(--border);
       background: #04112d;
       padding: 0;
+      text-align: left;
       cursor: pointer;
       transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
     }
@@ -385,6 +386,16 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+    }
+
+    .project-photo-cap {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 24px 14px 10px;
+      font-size: .8rem;
+      font-weight: 500;
+      color: var(--white);
+      background: linear-gradient(180deg, transparent, rgba(3, 13, 36, .88));
     }
 
     .detail-media .placeholder {
@@ -702,6 +713,13 @@
 
     if (project) {
       document.title = `${project.title} | Virtual Hub`;
+      const normalizePhoto = (item) => typeof item === "string"
+        ? { src: item, pos: project.srcPos || "center", caption: "" }
+        : { src: item.src, pos: item.pos || project.srcPos || "center", caption: item.caption || "" };
+      const photos = (project.photos && project.photos.length)
+        ? project.photos.map(normalizePhoto)
+        : (project.src ? [{ src: project.src, pos: project.srcPos || "center", caption: "" }] : []);
+      const primaryPhoto = photos[0] || null;
       const waMsg = `Hi, I'm interested in the "${project.title}" (${project.tag}) project from Virtual Hub. Could you share details and pricing?`;
       const waHref = `https://wa.me/${cfg.whatsappNumber}?text=${encodeURIComponent(waMsg)}`;
       const mailHref = `mailto:${cfg.demoEmail}?subject=${encodeURIComponent(`Project Demo Request: ${project.title}`)}&body=${encodeURIComponent(`Hi,\n\nI would like to request a demo and details for "${project.title}" (${project.tag}).`)}`;
@@ -732,21 +750,21 @@
           </div>
         </div>
         <div class="card detail-media">
-          ${project.src
-            ? `<img id="hero-project-img" src="${esc(project.src)}" alt="${esc(project.title)}" />`
+          ${primaryPhoto
+            ? `<img id="hero-project-img" src="${esc(primaryPhoto.src)}" alt="${esc(project.title)}" style="object-position:${esc(primaryPhoto.pos)}" />`
             : `<div class="placeholder">${iconSvg(project.icon)}<span>${esc(project.tag)} Project Build</span></div>`}
         </div>
       `;
 
-      const photos = (project.photos && project.photos.length) ? project.photos : (project.src ? [project.src] : []);
       document.getElementById("project-details").innerHTML = `
         ${photos.length ? `
         <article class="card detail-panel full">
           <h2>Project Photos</h2>
           <div class="project-photos-grid" id="project-photos-grid">
             ${photos.map((photo, idx) => `
-              <button type="button" class="project-photo-item${idx === 0 ? " active" : ""}" data-photo="${esc(photo)}" aria-label="View ${esc(project.title)} photo ${idx + 1}">
-                <img src="${esc(photo)}" alt="${esc(project.title)} photo ${idx + 1}" loading="lazy" />
+              <button type="button" class="project-photo-item${idx === 0 ? " active" : ""}" data-photo="${esc(photo.src)}" data-pos="${esc(photo.pos)}" aria-label="View ${esc(project.title)} photo ${idx + 1}">
+                <img src="${esc(photo.src)}" alt="${esc(photo.caption || `${project.title} photo ${idx + 1}`)}" style="object-position:${esc(photo.pos)}" loading="lazy" />
+                ${photo.caption ? `<span class="project-photo-cap">${esc(photo.caption)}</span>` : ""}
               </button>
             `).join("")}
           </div>
@@ -782,6 +800,7 @@
           const btn = e.target.closest(".project-photo-item");
           if (!btn) return;
           heroImg.src = btn.dataset.photo;
+          heroImg.style.objectPosition = btn.dataset.pos || "center";
           photosGrid.querySelectorAll(".project-photo-item").forEach((el) => el.classList.toggle("active", el === btn));
         });
       }

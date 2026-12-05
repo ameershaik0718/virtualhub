@@ -64,7 +64,7 @@
         <a class="card project" href="project.html?id=${encodeURIComponent(p.slug)}" aria-label="View details for ${esc(p.title)}">
           <div class="project-media">
             ${p.src
-              ? `<img src="${esc(p.src)}" alt="${esc(p.title)}" loading="lazy" />`
+              ? `<img src="${esc(p.src)}" alt="${esc(p.title)}" style="object-position:${esc(p.srcPos || "center")}" loading="lazy" />`
               : `<div class="placeholder">${iconSvg(p.icon)}<span>Project Photo</span></div>`}
           </div>
           <div class="project-body">
