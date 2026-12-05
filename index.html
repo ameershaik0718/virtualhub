@@ -2648,6 +2648,16 @@
         </div>
         <div class="gallery-toolbar" id="gallery-toolbar"></div>
         <div class="gallery-grid" id="gallery-grid"></div>
+        <div style="margin-top:34px;text-align:center">
+          <a class="btn btn-primary" id="gallery-instructables-link" href="https://www.instructables.com/member/BhaskarP6/instructables" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+              <polyline points="15 3 21 3 21 9" />
+              <line x1="10" y1="14" x2="21" y2="3" />
+            </svg>
+            Explore More Projects on Instructables
+          </a>
+        </div>
       </div>
     </section>
 
@@ -2672,7 +2682,7 @@
               touch with our Project Manager on WhatsApp or request a demo via email.</p>
           </div>
           <div class="portfolio-cta-actions">
-            <a class="btn btn-primary" id="instructables-link" href="https://www.instructables.com/member/BhaskarP6/"
+            <a class="btn btn-primary" id="instructables-link" href="https://www.instructables.com/member/BhaskarP6/instructables"
               target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                 stroke-linejoin="round" aria-hidden="true">
@@ -2938,7 +2948,7 @@
     ];
 
     const WHATSAPP_NUMBER = "919032606211";
-    const INSTRUCTABLES_URL = "https://www.instructables.com/member/BhaskarP6/";
+    const INSTRUCTABLES_URL = "https://www.instructables.com/member/BhaskarP6/instructables";
     const DEMO_EMAIL = "ameershaik0719@gmail.com";
 
     /* =========================================================
@@ -2947,6 +2957,7 @@
     const $ = (sel) => document.querySelector(sel);
     // Wire portfolio CTA & demo email links from config
     $("#instructables-link").href = INSTRUCTABLES_URL;
+    if ($("#gallery-instructables-link")) $("#gallery-instructables-link").href = INSTRUCTABLES_URL;
     $("#pm-whatsapp-link").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hi, I viewed your projects and would like to get in touch with the Project Manager.")}`;
     const demoMailto = `mailto:${DEMO_EMAIL}?subject=${encodeURIComponent("Request a Demo - Virtual Hub")}&body=${encodeURIComponent("Hi, I viewed your projects and would like to request a demo.")}`;
     $("#demo-email-link").href = demoMailto;

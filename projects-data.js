@@ -1,7 +1,7 @@
 /* Shared project catalog for index.html and project.html */
 window.VIRTUAL_HUB_CONFIG = {
   whatsappNumber: "919032606211",
-  instructablesUrl: "https://www.instructables.com/member/BhaskarP6/",
+  instructablesUrl: "https://www.instructables.com/member/BhaskarP6/instructables",
   demoEmail: "ameershaik0719@gmail.com"
 };
 
