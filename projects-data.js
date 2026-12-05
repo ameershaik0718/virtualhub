@@ -26,7 +26,11 @@ window.PROJECTS = [
     desc: "Ultrasonic sensors guide this Arduino bot around anything in its path.",
     tag: "Robotics",
     icon: "robot",
-    src: "",
+    src: "Assets/Obstacle Avoidance1.jpeg",
+    photos: [
+      "Assets/Obstacle Avoidance1.jpeg",
+      "Assets/Obstacle Avoidance2.jpeg"
+    ],
     level: "Mini / Major Project",
     duration: "1–2 Weeks",
     overview: "An autonomous wheeled robot powered by an Arduino microcontroller and a servo-mounted HC-SR04 ultrasonic sensor. It continuously scans the path ahead, measures object distance in real time, and steers left or right around obstacles without manual control.",

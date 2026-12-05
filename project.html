@@ -352,6 +352,38 @@
     .detail-media img {
       width: 100%;
       height: 100%;
+      max-height: 420px;
+      object-fit: cover;
+    }
+
+    .project-photos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .project-photo-item {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #04112d;
+      padding: 0;
+      cursor: pointer;
+      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+
+    .project-photo-item:hover,
+    .project-photo-item.active {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+      box-shadow: var(--glow-strong);
+    }
+
+    .project-photo-item img {
+      width: 100%;
+      height: 100%;
       object-fit: cover;
     }
 
@@ -701,12 +733,24 @@
         </div>
         <div class="card detail-media">
           ${project.src
-            ? `<img src="${esc(project.src)}" alt="${esc(project.title)}" />`
+            ? `<img id="hero-project-img" src="${esc(project.src)}" alt="${esc(project.title)}" />`
             : `<div class="placeholder">${iconSvg(project.icon)}<span>${esc(project.tag)} Project Build</span></div>`}
         </div>
       `;
 
+      const photos = (project.photos && project.photos.length) ? project.photos : (project.src ? [project.src] : []);
       document.getElementById("project-details").innerHTML = `
+        ${photos.length ? `
+        <article class="card detail-panel full">
+          <h2>Project Photos</h2>
+          <div class="project-photos-grid" id="project-photos-grid">
+            ${photos.map((photo, idx) => `
+              <button type="button" class="project-photo-item${idx === 0 ? " active" : ""}" data-photo="${esc(photo)}" aria-label="View ${esc(project.title)} photo ${idx + 1}">
+                <img src="${esc(photo)}" alt="${esc(project.title)} photo ${idx + 1}" loading="lazy" />
+              </button>
+            `).join("")}
+          </div>
+        </article>` : ""}
         <article class="card detail-panel full">
           <h2>Project Overview</h2>
           <p>${esc(project.overview || project.desc)}</p>
@@ -730,6 +774,17 @@
           </div>
         </article>
       `;
+
+      const photosGrid = document.getElementById("project-photos-grid");
+      const heroImg = document.getElementById("hero-project-img");
+      if (photosGrid && heroImg) {
+        photosGrid.addEventListener("click", (e) => {
+          const btn = e.target.closest(".project-photo-item");
+          if (!btn) return;
+          heroImg.src = btn.dataset.photo;
+          photosGrid.querySelectorAll(".project-photo-item").forEach((el) => el.classList.toggle("active", el === btn));
+        });
+      }
 
       const others = projects.filter((p) => p.slug !== project.slug).slice(0, 3);
       document.getElementById("related-projects").innerHTML = others.map((p) => `
